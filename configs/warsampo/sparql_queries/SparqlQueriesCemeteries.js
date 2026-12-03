@@ -391,12 +391,13 @@ export const cemeteryMapQuery = `
 
     FILTER(datatype(?lat) = xsd:double)
     FILTER(datatype(?long) = xsd:double)
+    BIND("blue" AS ?markerColor)
   }
   GROUP BY ?id ?lat ?long ?prefLabel ?dataProviderUrl ?markerColor
 `
 
 export const cemeteryCasualtyMapQuery = `
-  SELECT DISTINCT ?id ?lat ?long ?prefLabel ?dataProviderUrl ?description ?subheading
+  SELECT DISTINCT ?id ?lat ?long ?prefLabel ?dataProviderUrl ?description ?subheading ?markerColor
   WHERE {
     VALUES ?cemetery { <ID> }
     ?cemetery a warsa:Cemetery .
@@ -424,6 +425,8 @@ export const cemeteryCasualtyMapQuery = `
 
     ?id skos:prefLabel ?prefLabel .
     BIND(CONCAT("/casualties/page/", REPLACE(STR(?id), "^.*\\\\/(.+)", "$1")) AS ?dataProviderUrl)
+
+    BIND("red" AS ?markerColor)
   }
-  GROUP BY ?id ?lat ?long ?prefLabel ?dataProviderUrl ?description ?subheading
+  GROUP BY ?id ?lat ?long ?prefLabel ?dataProviderUrl ?description ?subheading ?markerColor
 `
