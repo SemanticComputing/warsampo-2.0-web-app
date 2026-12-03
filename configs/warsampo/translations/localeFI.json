@@ -503,6 +503,10 @@
           "label": "Vangiksi jäämisen päivämäärä",
           "description": "Päivä, jona henkilö on suomalaisten lähteiden mukaan joutunut sotavangiksi."
         },
+        "dateOfReturn": {
+          "label": "Sotavankeudesta palaamisen päivämäärä",
+          "description": "Päivä, jona henkilö on palannut Suomeen sotavankeudesta"
+        },
         "municipalityOfDeath": {
           "label": "Kuolinkunta",
           "description": "Kuolinkunta"

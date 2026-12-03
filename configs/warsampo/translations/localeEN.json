@@ -540,6 +540,10 @@
           "label": "Date of capture",
           "description": "Date of capture"
         },
+        "dateOfReturn": {
+          "label": "Date of return from captivity",
+          "description": "Date of return from captivity"
+        },
         "municipalityOfDeath": {
           "label": "Municipality of death",
           "description": "Municipality of death of the casualty"

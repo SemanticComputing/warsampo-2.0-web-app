@@ -39,6 +39,11 @@ export const prisonerProperties = `
     UNION
     {
       <SUBQUERY_FILTER>
+      ?id prisoners:date_of_return ?dateOfReturn .
+    }
+    UNION
+    {
+      <SUBQUERY_FILTER>
       ?id prisoners:date_of_death ?deathTime .
     }
     UNION
