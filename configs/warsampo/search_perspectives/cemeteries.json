@@ -216,6 +216,9 @@
                         "facetClass": "cemeteries",
                         "filterTarget": "cemetery",
                         "resultMapper": "mapInstancePagePlaces",
+                        "componentConfig": {
+                            "maxClusterRadius": 20
+                        },
                         "instanceConfig": {
                             "createPopUpContent": "createConfigurablePopUpContent",
                             "popUpElements": [
