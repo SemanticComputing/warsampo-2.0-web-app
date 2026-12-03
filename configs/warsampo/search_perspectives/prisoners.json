@@ -383,6 +383,15 @@
             "numberedList": false
         },
         {
+            "id": "captivity",
+            "valueType": "object",
+            "makeLink": true,
+            "externalLink": false,
+            "sortValues": true,
+            "numberedList": false,
+            "minWidth": 150
+        },
+        {
             "id": "dateOfReturn",
             "valueType": "string",
             "makeLink": false,
@@ -583,6 +592,18 @@
             "sortByPredicate": "prisoners:date_of_capture",
             "sortByAscPredicate": "prisoners:date_of_capture",
             "sortByDescPredicate": "prisoners:date_of_capture"
+        },
+        "captivity": {
+            "containerClass": "ten",
+            "facetType": "list",
+            "filterType": "uriFilter",
+            "predicate": "prisoners:captivity/prisoners:location",
+            "searchField": true,
+            "sortButton": true,
+            "sortBy": "instanceCount",
+            "sortByPredicate": "prisoners:captivity/prisoners:location/skos:prefLabel",
+            "sortDirection": "desc",
+            "pieChartButton": true
         },
         "dateOfReturn": {
             "containerClass": "five",

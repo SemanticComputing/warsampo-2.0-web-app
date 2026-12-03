@@ -503,6 +503,10 @@
           "label": "Vangiksi jäämisen päivämäärä",
           "description": "Päivä, jona henkilö on suomalaisten lähteiden mukaan joutunut sotavangiksi."
         },
+        "captivity": {
+          "label": "Vankeuspaikat",
+          "description": "Ne kuulustelupaikat, vankileirit, vankilat ja sairaalat, joissa vanki on eri lähteistä saatujen tietojen mukaan ollut sotavankeusaikanaan sekä kussakin paikassa oleskelun päivämäärät."
+        },
         "dateOfReturn": {
           "label": "Sotavankeudesta palaamisen päivämäärä",
           "description": "Päivä, jona henkilö on palannut Suomeen sotavankeudesta"

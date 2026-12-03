@@ -39,6 +39,25 @@ export const prisonerProperties = `
     UNION
     {
       <SUBQUERY_FILTER>
+      ?id prisoners:captivity ?captivity__id .
+      
+      OPTIONAL { 
+        ?captivity__id prisoners:date_begin ?startDate .
+        BIND(CONCAT(STR(DAY(?startDate)), '.', STR(MONTH(?startDate)), '.', STR(YEAR(?startDate))) AS ?formattedStartDate)
+      }
+      OPTIONAL { 
+        ?captivity__id prisoners:date_end ?endDate . 
+        BIND(CONCAT(STR(DAY(?endDate)), '.', STR(MONTH(?endDate)), '.', STR(YEAR(?endDate))) AS ?formattedEndDate)
+      }
+
+      ?captivity__id prisoners:location ?location_ .
+      ?location_ skos:prefLabel ?locationName .
+      BIND(IF(BOUND(?formattedStartDate) && BOUND(?formattedEndDate), CONCAT(STR(?locationName), ' (', STR(?formattedStartDate), '–', STR(?formattedEndDate), ')'), STR(?locationName)) AS ?captivity__prefLabel)
+      BIND(CONCAT("/camps/page/", REPLACE(STR(?location_), "^.*\\\\/(.+)", "$1")) AS ?captivity__dataProviderUrl)
+    }
+    UNION
+    {
+      <SUBQUERY_FILTER>
       ?id prisoners:date_of_return ?dateOfReturn .
     }
     UNION
