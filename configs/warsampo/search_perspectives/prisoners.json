@@ -674,6 +674,17 @@
             "sortBy": "instanceCount",
             "sortByPredicate": "crm-org:P70_documents/^articles:mentionsPerson/dce:title",
             "sortDirection": "desc"
+        },
+        "sotilaanAani": {
+            "containerClass": "ten",
+            "facetType": "list",
+            "filterType": "uriFilter",
+            "predicate": "warsa:sotilaan_aani_magazine",
+            "searchField": true,
+            "sortButton": true,
+            "sortBy": "instanceCount",
+            "sortByPredicate": "warsa:sotilaan_aani_magazine/skos:prefLabel",
+            "sortDirection": "desc"
         }
     }
 }

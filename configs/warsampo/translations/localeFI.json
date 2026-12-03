@@ -531,6 +531,10 @@
           "label": "Kansa Taisteli -artikkelit",
           "description": "Kansa Taisteli -artikkelit, joihin henkilö on (automaattisest) linkitetty"
         },
+        "sotilaanAani": {
+          "label": "Sotilaan Ääni -propagandalehti",
+          "description": "Sotilaan Ääni -propagandalehti, jossa henkilö on mainittu."
+        },
         "source": {
           "label": "Lähde",
           "description": "Lähde"

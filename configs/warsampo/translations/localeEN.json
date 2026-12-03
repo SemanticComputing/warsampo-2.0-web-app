@@ -568,6 +568,10 @@
           "label": "Kansa Taisteli articles",
           "description": "Kansa Taisteli articles that have been (automatically) linked to the person"
         },
+        "sotilaanAani": {
+          "label": "Sotilaan Ääni propaganda magazine",
+          "description": "Sotilaan Ääni propaganda magazine"
+        },
         "source": {
           "label": "Source",
           "description": "Source"
