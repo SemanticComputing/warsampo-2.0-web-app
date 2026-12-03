@@ -604,6 +604,10 @@
           "label": "Kuolinkunta",
           "description": "Kuolinkunta"
         },
+        "placeOfDeath": {
+          "label": "Kuolinpaikka",
+          "description": "Kuolinpaikka"
+        },
         "deathTime": {
           "label": "Kuolinaika",
           "description": "Kuolinaika"

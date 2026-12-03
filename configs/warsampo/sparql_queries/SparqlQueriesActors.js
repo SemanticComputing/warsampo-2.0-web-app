@@ -101,6 +101,13 @@ export const actorPropertiesInstancePage = `
     UNION
     {
       BIND(<ID> AS ?id)
+      ?id crm-org:P70i_is_documented_in ?deathRecord__id .
+      ?deathRecord__id a warsa:DeathRecord ;
+                      warsa:place_of_death_literal ?placeOfDeath .
+    }
+    UNION
+    {
+      BIND(<ID> AS ?id)
       ?id crm-org:P70i_is_documented_in/(warsa:date_of_death|prisoners:date_of_death) ?deathTime .
     }
     UNION
@@ -423,6 +430,12 @@ export const actorPropertiesInstancePageAlt = `
       ?deathRecord__id a warsa:DeathRecord ;
                       casualties:municipality_of_death ?municipalityOfDeath__id .
       ?municipalityOfDeath__id skos:prefLabel ?municipalityOfDeath__prefLabel .
+    }
+    UNION
+    {
+      <ID> crm-org:P70i_is_documented_in ?deathRecord__id .
+      ?deathRecord__id a warsa:DeathRecord ;
+                      warsa:place_of_death_literal ?placeOfDeath .
     }
     UNION
     {

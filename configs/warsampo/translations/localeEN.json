@@ -641,6 +641,10 @@
           "label": "Municipality of death",
           "description": "Municipality of death"
         },
+        "placeOfDeath": {
+          "label": "Place of death",
+          "description": "Place of death"
+        },
         "deathTime": {
           "label": "Death time",
           "description": "Death time"

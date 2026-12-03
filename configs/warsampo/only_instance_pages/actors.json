@@ -68,7 +68,7 @@
                                 },
                                 {
                                     "id": "death",
-                                    "properties": [ "deathTime", "municipalityOfDeath", "perishingCategory", "buriedIn", "municipalityOfBurial", "placeOfBurialNumber", "deathRecord" ],
+                                    "properties": [ "deathTime", "municipalityOfDeath", "placeOfDeath", "perishingCategory", "buriedIn", "municipalityOfBurial", "placeOfBurialNumber", "deathRecord" ],
                                     "requiredProperties": [ "deathRecord" ],
                                     "requiredAny": false
                                 },
@@ -175,6 +175,14 @@
         {
             "id": "municipalityOfDeath",
             "valueType": "object",
+            "makeLink": false,
+            "externalLink": false,
+            "sortValues": true,
+            "numberedList": false
+        },
+        {
+            "id": "placeOfDeath",
+            "valueType": "string",
             "makeLink": false,
             "externalLink": false,
             "sortValues": true,
