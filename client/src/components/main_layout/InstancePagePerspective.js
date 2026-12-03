@@ -17,6 +17,7 @@ const InstancePagePerspective = props => {
       <InfoHeader
         portalConfig={portalConfig}
         layoutConfig={layoutConfig}
+        perspectiveState={perspectiveState}
         resultClass={perspective.id}
         pageType='instancePage'
         instanceData={perspectiveState.instanceTableData}

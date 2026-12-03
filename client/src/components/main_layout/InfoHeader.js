@@ -10,6 +10,7 @@ import Typography from '@mui/material/Typography'
 import Box from '@mui/material/Box'
 import InfoIcon from '@mui/icons-material/InfoOutlined'
 import Tooltip from '@mui/material/Tooltip'
+import CircularProgress from '@mui/material/CircularProgress'
 import intl from 'react-intl-universal'
 
 const InfoIconSpan = styled('span')(({ theme }) => ({
@@ -134,7 +135,7 @@ const InfoHeader = props => {
                 overflow: 'auto'
               })}
             >
-              {generateLabel()}
+              {props.perspectiveState?.fetching ? <CircularProgress size={26} /> : generateLabel()}
             </Typography>
           )}
         </AccordionSummary>
@@ -196,7 +197,8 @@ InfoHeader.propTypes = {
   pageType: PropTypes.string.isRequired,
   expanded: PropTypes.bool.isRequired,
   updateExpanded: PropTypes.func.isRequired,
-  layoutConfig: PropTypes.object.isRequired
+  layoutConfig: PropTypes.object.isRequired,
+  perspectiveState: PropTypes.object
 }
 
 export const InfoHeaderComponent = InfoHeader
