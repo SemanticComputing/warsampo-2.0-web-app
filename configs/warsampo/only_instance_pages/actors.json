@@ -191,8 +191,8 @@
         {
             "id": "municipalityOfDomicile",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false
         },
@@ -260,8 +260,8 @@
         {
             "id": "municipalityOfResidence",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false,
             "onlyOnInstancePage": true
@@ -269,8 +269,8 @@
         {
             "id": "municipalityOfBurial",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false,
             "onlyOnInstancePage": true
@@ -323,8 +323,8 @@
         {
             "id": "municipalityOfBirth",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false,
             "onlyOnInstancePage": true
@@ -453,8 +453,8 @@
         {
             "id": "municipalityOfCapture",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false,
             "onlyOnInstancePage": true

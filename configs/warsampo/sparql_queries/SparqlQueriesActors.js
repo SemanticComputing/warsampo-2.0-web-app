@@ -91,8 +91,9 @@ export const actorPropertiesInstancePage = `
     UNION
     {
       BIND(<ID> AS ?id)
-      ?id crm-org:P70i_is_documented_in/(casualties:municipality_of_domicile|prisoners:municipality_of_domicile) ?municipalityOfDomicile__id .
+      ?id crm-org:P70i_is_documented_in/((casualties:municipality_of_domicile/casualties:preferred_municipality)|prisoners:municipality_of_domicile) ?municipalityOfDomicile__id .
       ?municipalityOfDomicile__id skos:prefLabel ?municipalityOfDomicile__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfDomicile__id), "&oldMap=true") AS ?municipalityOfDomicile__dataProviderUrl)
     }
     UNION
     {
@@ -102,8 +103,8 @@ export const actorPropertiesInstancePage = `
                       casualties:municipality_of_death ?municipalityOfDeath__id .
       ?municipalityOfDeath__id skos:prefLabel ?municipalityOfDeath__prefLabel .
       OPTIONAL { 
-        ?municipalityOfDeath__id casualties:preferred_municipality ?pref_ .
-        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
+        ?municipalityOfDeath__id casualties:preferred_municipality ?municipalityOfDeath__pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfDeath__pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
       }
     }
     UNION
@@ -128,8 +129,9 @@ export const actorPropertiesInstancePage = `
     UNION
     {
       BIND(<ID> AS ?id)
-      ?id crm-org:P70i_is_documented_in/(casualties:municipality_of_residence|prisoners:municipality_of_residence) ?municipalityOfResidence__id .
+      ?id crm-org:P70i_is_documented_in/((casualties:municipality_of_residence/casualties:preferred_municipality)|prisoners:municipality_of_residence) ?municipalityOfResidence__id .
       ?municipalityOfResidence__id skos:prefLabel ?municipalityOfResidence__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfResidence__id), "&oldMap=true") AS ?municipalityOfResidence__dataProviderUrl)
     }
     UNION
     {
@@ -138,6 +140,10 @@ export const actorPropertiesInstancePage = `
       ?deathRecord__id a warsa:DeathRecord ;
                       casualties:municipality_of_burial ?municipalityOfBurial__id .
       ?municipalityOfBurial__id skos:prefLabel ?municipalityOfBurial__prefLabel .
+      OPTIONAL { 
+        ?municipalityOfBurial__id casualties:preferred_municipality ?municipalityOfBurial__pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfBurial__pref_), "&oldMap=true") AS ?municipalityOfBurial__dataProviderUrl)
+      }
     }
     UNION
     {
@@ -175,8 +181,9 @@ export const actorPropertiesInstancePage = `
     UNION
     {
       BIND(<ID> AS ?id)
-      ?id crm-org:P70i_is_documented_in/(casualties:municipality_of_birth|warsa:municipality_of_birth) ?municipalityOfBirth__id .
+      ?id crm-org:P70i_is_documented_in/((casualties:municipality_of_birth/casualties:preferred_municipality)|warsa:municipality_of_birth) ?municipalityOfBirth__id .
       ?municipalityOfBirth__id skos:prefLabel ?municipalityOfBirth__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfBirth__id), "&oldMap=true") AS ?municipalityOfBirth__dataProviderUrl)
     }
     UNION
     {
@@ -282,6 +289,7 @@ export const actorPropertiesInstancePage = `
       ?prisonerRecord__id a warsa:PrisonerRecord ;
                           prisoners:municipality_of_capture ?municipalityOfCapture__id .
       ?municipalityOfCapture__id skos:prefLabel ?municipalityOfCapture__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfCapture__id), "&oldMap=true") AS ?municipalityOfCapture__dataProviderUrl)
     }
     UNION
     {
@@ -436,8 +444,9 @@ export const actorPropertiesInstancePageAlt = `
     }
     UNION
     {
-      <ID> crm-org:P70i_is_documented_in/(casualties:municipality_of_domicile|prisoners:municipality_of_domicile) ?municipalityOfDomicile__id .
+      <ID> crm-org:P70i_is_documented_in/((casualties:municipality_of_domicile/casualties:preferred_municipality)|prisoners:municipality_of_domicile) ?municipalityOfDomicile__id .
       ?municipalityOfDomicile__id skos:prefLabel ?municipalityOfDomicile__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfDomicile__id), "&oldMap=true") AS ?municipalityOfDomicile__dataProviderUrl)
     }
     UNION
     {
@@ -446,8 +455,8 @@ export const actorPropertiesInstancePageAlt = `
                       casualties:municipality_of_death ?municipalityOfDeath__id .
       ?municipalityOfDeath__id skos:prefLabel ?municipalityOfDeath__prefLabel .
       OPTIONAL { 
-        ?municipalityOfDeath__id casualties:preferred_municipality ?pref_ .
-        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
+        ?municipalityOfDeath__id casualties:preferred_municipality ?municipalityOfDeath__pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfDeath__pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
       }
     }
     UNION
@@ -468,8 +477,9 @@ export const actorPropertiesInstancePageAlt = `
     }
     UNION
     {
-      <ID> crm-org:P70i_is_documented_in/(casualties:municipality_of_residence|prisoners:municipality_of_residence) ?municipalityOfResidence__id .
+      <ID> crm-org:P70i_is_documented_in/((casualties:municipality_of_residence/casualties:preferred_municipality)|prisoners:municipality_of_residence) ?municipalityOfResidence__id .
       ?municipalityOfResidence__id skos:prefLabel ?municipalityOfResidence__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfResidence__id), "&oldMap=true") AS ?municipalityOfResidence__dataProviderUrl)
     }
     UNION
     {
@@ -477,6 +487,10 @@ export const actorPropertiesInstancePageAlt = `
       ?deathRecord__id a warsa:DeathRecord ;
                       casualties:municipality_of_burial ?municipalityOfBurial__id .
       ?municipalityOfBurial__id skos:prefLabel ?municipalityOfBurial__prefLabel .
+      OPTIONAL { 
+        ?municipalityOfBurial__id casualties:preferred_municipality ?municipalityOfBurial__pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfBurial__pref_), "&oldMap=true") AS ?municipalityOfBurial__dataProviderUrl)
+      }
     }
     UNION
     {
@@ -508,8 +522,9 @@ export const actorPropertiesInstancePageAlt = `
     }
     UNION
     {
-      <ID> crm-org:P70i_is_documented_in/(casualties:municipality_of_birth|warsa:municipality_of_birth) ?municipalityOfBirth__id .
+      <ID> crm-org:P70i_is_documented_in/((casualties:municipality_of_birth/casualties:preferred_municipality)|warsa:municipality_of_birth) ?municipalityOfBirth__id .
       ?municipalityOfBirth__id skos:prefLabel ?municipalityOfBirth__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfBirth__id), "&oldMap=true") AS ?municipalityOfBirth__dataProviderUrl)
     }
     UNION
     {
@@ -598,6 +613,7 @@ export const actorPropertiesInstancePageAlt = `
       ?prisonerRecord__id a warsa:PrisonerRecord ;
                           prisoners:municipality_of_capture ?municipalityOfCapture__id .
       ?municipalityOfCapture__id skos:prefLabel ?municipalityOfCapture__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfCapture__id), "&oldMap=true") AS ?municipalityOfCapture__dataProviderUrl)
     }
     UNION
     {
