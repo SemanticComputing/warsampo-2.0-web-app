@@ -151,8 +151,8 @@
         {
             "id": "rank",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false
         },
@@ -199,16 +199,16 @@
         {
             "id": "occupation",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false
         },
         {
             "id": "perishingCategory",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false,
             "expandedOnInstancePage": true
@@ -216,8 +216,8 @@
         {
             "id": "maritalStatus",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false
         },
@@ -233,8 +233,8 @@
         {
             "id": "citizenship",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false,
             "onlyOnInstancePage": true
@@ -242,8 +242,8 @@
         {
             "id": "nationality",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false,
             "onlyOnInstancePage": true
@@ -251,8 +251,8 @@
         {
             "id": "motherTongue",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false,
             "onlyOnInstancePage": true

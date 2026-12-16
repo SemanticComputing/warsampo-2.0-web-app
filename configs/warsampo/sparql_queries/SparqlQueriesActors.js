@@ -27,6 +27,7 @@ export const actorPropertiesInstancePage = `
       ?id crm-org:P70i_is_documented_in/(casualties:rank|prisoners:rank) ?rank__id .
       ?rank__id skos:prefLabel ?rank__prefLabel .
       FILTER(LANG(?rank__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/ranks/page/", REPLACE(STR(?rank__id), "^.*\\\\/(.+)", "$1")) AS ?rank__dataProviderUrl)
     }
     UNION
     {
@@ -34,6 +35,7 @@ export const actorPropertiesInstancePage = `
       ?id bioc:has_occupation ?occupation__id .
       ?occupation__id skos:prefLabel ?occupation__prefLabel .
       FILTER(LANG(?occupation__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?occupation__id)) AS ?occupation__dataProviderUrl)
     }
     UNION
     {
@@ -50,6 +52,7 @@ export const actorPropertiesInstancePage = `
       ?id crm-org:P70i_is_documented_in/(warsa:marital_status|prisoners:marital_status) ?maritalStatus__id .
       ?maritalStatus__id skos:prefLabel ?maritalStatus__prefLabel .
       FILTER(LANG(?maritalStatus__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?maritalStatus__id)) AS ?maritalStatus__dataProviderUrl)
     }
     UNION
     {
@@ -59,6 +62,7 @@ export const actorPropertiesInstancePage = `
                       casualties:perishing_category ?perishingCategory__id .
       ?perishingCategory__id skos:prefLabel ?perishingCategory__prefLabel .
       FILTER(LANG(?perishingCategory__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?perishingCategory__id)) AS ?perishingCategory__dataProviderUrl)
     }
     UNION
     {
@@ -183,6 +187,7 @@ export const actorPropertiesInstancePage = `
                       warsa:citizenship ?citizenship__id .
       ?citizenship__id skos:prefLabel ?citizenship__prefLabel .
       FILTER(LANG(?citizenship__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?citizenship__id)) AS ?citizenship__dataProviderUrl)
     }
     UNION
     {
@@ -192,6 +197,7 @@ export const actorPropertiesInstancePage = `
                       warsa:nationality ?nationality__id .
       ?nationality__id skos:prefLabel ?nationality__prefLabel .
       FILTER(LANG(?nationality__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?nationality__id)) AS ?nationality__dataProviderUrl)
     }
     UNION
     {
@@ -199,6 +205,7 @@ export const actorPropertiesInstancePage = `
       ?id crm-org:P70i_is_documented_in/warsa:mother_tongue ?motherTongue__id .
       ?motherTongue__id skos:prefLabel ?motherTongue__prefLabel .
       FILTER(LANG(?motherTongue__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?motherTongue__id)) AS ?motherTongue__dataProviderUrl)
     }
     UNION
     {
@@ -372,11 +379,13 @@ export const actorPropertiesInstancePageAlt = `
     {
       <ID> crm-org:P70i_is_documented_in/(casualties:rank|prisoners:rank) ?rank__id .
       ?rank__id @<LANG>@skos:prefLabel ?rank__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/ranks/page/", REPLACE(STR(?rank__id), "^.*\\\\/(.+)", "$1")) AS ?rank__dataProviderUrl)
     }
     UNION
     {
       <ID> bioc:has_occupation ?occupation__id .
       ?occupation__id @<LANG>@skos:prefLabel ?occupation__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?occupation__id)) AS ?occupation__dataProviderUrl)
     }
     UNION
     {
@@ -389,6 +398,7 @@ export const actorPropertiesInstancePageAlt = `
     {
       <ID> crm-org:P70i_is_documented_in/(warsa:marital_status|prisoners:marital_status) ?maritalStatus__id .
       ?maritalStatus__id @<LANG>@skos:prefLabel ?maritalStatus__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?maritalStatus__id)) AS ?maritalStatus__dataProviderUrl)
     }
     UNION
     {
@@ -396,6 +406,7 @@ export const actorPropertiesInstancePageAlt = `
       ?deathRecord__id a warsa:DeathRecord ;
                       casualties:perishing_category ?perishingCategory__id .
       ?perishingCategory__id @<LANG>@skos:prefLabel ?perishingCategory__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?perishingCategory__id)) AS ?perishingCategory__dataProviderUrl)
     }
     UNION
     {
@@ -502,6 +513,7 @@ export const actorPropertiesInstancePageAlt = `
       ?deathRecord__id a warsa:DeathRecord ;
                       warsa:citizenship ?citizenship__id .
       ?citizenship__id @<LANG>@skos:prefLabel ?citizenship__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?citizenship__id)) AS ?citizenship__dataProviderUrl)
     }
     UNION
     {
@@ -509,11 +521,13 @@ export const actorPropertiesInstancePageAlt = `
       ?deathRecord__id a warsa:DeathRecord ;
                       warsa:nationality ?nationality__id .
       ?nationality__id @<LANG>@skos:prefLabel ?nationality__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?nationality__id)) AS ?nationality__dataProviderUrl)
     }
     UNION
     {
       <ID> crm-org:P70i_is_documented_in/warsa:mother_tongue ?motherTongue__id .
       ?motherTongue__id @<LANG>@skos:prefLabel ?motherTongue__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?motherTongue__id)) AS ?motherTongue__dataProviderUrl)
     }
     UNION
     {
