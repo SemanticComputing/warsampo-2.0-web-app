@@ -353,16 +353,16 @@
         {
             "id": "rank",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false
         },
         {
             "id": "unit",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false
         },
@@ -376,9 +376,9 @@
         },
         {
             "id": "municipalityOfCapture",
-            "valueType": "string",
-            "makeLink": false,
-            "externalLink": false,
+            "valueType": "object",
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false
         },
@@ -418,16 +418,16 @@
         {
             "id": "occupation",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false
         },
         {
             "id": "maritalStatus",
             "valueType": "object",
-            "makeLink": false,
-            "externalLink": false,
+            "makeLink": true,
+            "externalLink": true,
             "sortValues": true,
             "numberedList": false
         },
@@ -571,13 +571,12 @@
             "containerClass": "ten",
             "facetType": "list",
             "filterType": "uriFilter",
-            "predicate": "prisoners:municipality_of_capture_literal",
+            "predicate": "prisoners:municipality_of_capture",
             "searchField": true,
             "sortButton": true,
             "sortBy": "instanceCount",
-            "sortByPredicate": "prisoners:municipality_of_capture_literal",
-            "sortDirection": "desc",
-            "literal": true
+            "sortByPredicate": "prisoners:municipality_of_capture/skos:prefLabel",
+            "sortDirection": "desc"
         },
         "dateOfCapture": {
             "containerClass": "five",

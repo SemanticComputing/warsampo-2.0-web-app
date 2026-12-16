@@ -19,12 +19,14 @@ export const prisonerProperties = `
       ?id prisoners:rank ?rank__id .
       ?rank__id skos:prefLabel ?rank__prefLabel .
       FILTER(LANG(?rank__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/ranks/page/", REPLACE(STR(?rank__id), "^.*\\\\/(.+)", "$1")) AS ?rank__dataProviderUrl)
     }
     UNION
     {
       <SUBQUERY_FILTER>
       ?id prisoners:unit ?unit__id .
       ?unit__id skos:prefLabel ?unit__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/units/", REPLACE(STR(?unit__id), "^.*\\\\/(.+)", "$1")) AS ?unit__dataProviderUrl)
     }
     UNION
     {
@@ -34,7 +36,9 @@ export const prisonerProperties = `
     UNION
     {
       <SUBQUERY_FILTER>
-      ?id prisoners:municipality_of_capture_literal ?municipalityOfCapture .
+      ?id prisoners:municipality_of_capture ?municipalityOfCapture__id .
+      ?municipalityOfCapture__id skos:prefLabel ?municipalityOfCapture__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfCapture__id), "&oldMap=true") AS ?municipalityOfCapture__dataProviderUrl)
     }
     UNION
     {
@@ -76,6 +80,7 @@ export const prisonerProperties = `
       ?id bioc:has_occupation ?occupation__id .
       ?occupation__id skos:prefLabel ?occupation__prefLabel .
       FILTER(LANG(?occupation__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?occupation__id)) AS ?occupation__dataProviderUrl)
     }
     UNION
     {
@@ -83,6 +88,7 @@ export const prisonerProperties = `
       ?id prisoners:marital_status ?maritalStatus__id .
       ?maritalStatus__id skos:prefLabel ?maritalStatus__prefLabel .
       FILTER(LANG(?maritalStatus__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?maritalStatus__id)) AS ?maritalStatus__dataProviderUrl)
     }
 `
 
@@ -103,12 +109,14 @@ export const prisonerPropertiesInstancePage = `
       ?id prisoners:rank ?rank__id .
       ?rank__id skos:prefLabel ?rank__prefLabel .
       FILTER(LANG(?rank__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/ranks/page/", REPLACE(STR(?rank__id), "^.*\\\\/(.+)", "$1")) AS ?rank__dataProviderUrl)
     }
     UNION
     {
       BIND(<ID> AS ?id)
       ?id prisoners:unit ?unit__id .
       ?unit__id skos:prefLabel ?unit__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/units/", REPLACE(STR(?unit__id), "^.*\\\\/(.+)", "$1")) AS ?unit__dataProviderUrl)
     }
     UNION
     {
@@ -127,6 +135,7 @@ export const prisonerPropertiesInstancePage = `
       ?id bioc:has_occupation ?occupation__id .
       ?occupation__id skos:prefLabel ?occupation__prefLabel .
       FILTER(LANG(?occupation__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?occupation__id)) AS ?occupation__dataProviderUrl)
     }
     UNION
     {
@@ -134,6 +143,7 @@ export const prisonerPropertiesInstancePage = `
       ?id prisoners:marital_status ?maritalStatus__id .
       ?maritalStatus__id skos:prefLabel ?maritalStatus__prefLabel .
       FILTER(LANG(?maritalStatus__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?maritalStatus__id)) AS ?maritalStatus__dataProviderUrl)
     }
     UNION
     {
