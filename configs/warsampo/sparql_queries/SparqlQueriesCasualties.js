@@ -64,6 +64,10 @@ export const casualtyProperties = `
       <SUBQUERY_FILTER>
       ?id casualties:municipality_of_death ?municipalityOfDeath__id .
       ?municipalityOfDeath__id skos:prefLabel ?municipalityOfDeath__prefLabel .
+      OPTIONAL { 
+        ?municipalityOfDeath__id casualties:preferred_municipality ?pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
+      }
     }
     UNION
     {
@@ -151,6 +155,10 @@ export const casualtyPropertiesInstancePage = `
       BIND(<ID> AS ?id)
       ?id casualties:municipality_of_death ?municipalityOfDeath__id .
       ?municipalityOfDeath__id skos:prefLabel ?municipalityOfDeath__prefLabel .
+      OPTIONAL { 
+        ?municipalityOfDeath__id casualties:preferred_municipality ?pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
+      }
     }
     UNION
     {
@@ -382,7 +390,7 @@ export const deathsByMunicipalityOfDeathQuery = `
     {
       <FILTER>
       ?record a warsa:DeathRecord ;
-              casualties:municipality_of_death/casualties:wartime_municipality ?category .
+              casualties:municipality_of_death ?category .
       ?category skos:prefLabel ?prefLabel .
     }
     UNION
@@ -390,7 +398,7 @@ export const deathsByMunicipalityOfDeathQuery = `
       <FILTER>
       ?record a warsa:DeathRecord .
       FILTER NOT EXISTS {
-        ?record casualties:municipality_of_death/casualties:wartime_municipality [] .
+        ?record casualties:municipality_of_death [] .
       }
       BIND('unknown' as ?category)
       BIND('Tuntematon / Unknown' AS ?prefLabel)

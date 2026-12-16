@@ -101,6 +101,10 @@ export const actorPropertiesInstancePage = `
       ?deathRecord__id a warsa:DeathRecord ;
                       casualties:municipality_of_death ?municipalityOfDeath__id .
       ?municipalityOfDeath__id skos:prefLabel ?municipalityOfDeath__prefLabel .
+      OPTIONAL { 
+        ?municipalityOfDeath__id casualties:preferred_municipality ?pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
+      }
     }
     UNION
     {
@@ -441,6 +445,10 @@ export const actorPropertiesInstancePageAlt = `
       ?deathRecord__id a warsa:DeathRecord ;
                       casualties:municipality_of_death ?municipalityOfDeath__id .
       ?municipalityOfDeath__id skos:prefLabel ?municipalityOfDeath__prefLabel .
+      OPTIONAL { 
+        ?municipalityOfDeath__id casualties:preferred_municipality ?pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
+      }
     }
     UNION
     {
