@@ -62,6 +62,10 @@ export const casualtyProperties = `
       <SUBQUERY_FILTER>
       ?id casualties:municipality_of_domicile ?municipalityOfDomicile__id .
       ?municipalityOfDomicile__id skos:prefLabel ?municipalityOfDomicile__prefLabel .
+      OPTIONAL { 
+        ?municipalityOfDomicile__id casualties:preferred_municipality ?municipalityOfDomicile__pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfDomicile__pref_), "&oldMap=true") AS ?municipalityOfDomicile__dataProviderUrl)
+      }
     }
     UNION
     {
@@ -69,8 +73,8 @@ export const casualtyProperties = `
       ?id casualties:municipality_of_death ?municipalityOfDeath__id .
       ?municipalityOfDeath__id skos:prefLabel ?municipalityOfDeath__prefLabel .
       OPTIONAL { 
-        ?municipalityOfDeath__id casualties:preferred_municipality ?pref_ .
-        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
+        ?municipalityOfDeath__id casualties:preferred_municipality ?municipalityOfDeath__pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfDeath__pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
       }
     }
     UNION
@@ -158,6 +162,10 @@ export const casualtyPropertiesInstancePage = `
       BIND(<ID> AS ?id)
       ?id casualties:municipality_of_domicile ?municipalityOfDomicile__id .
       ?municipalityOfDomicile__id skos:prefLabel ?municipalityOfDomicile__prefLabel .
+      OPTIONAL { 
+        ?municipalityOfDomicile__id casualties:preferred_municipality ?municipalityOfDomicile__pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfDomicile__pref_), "&oldMap=true") AS ?municipalityOfDomicile__dataProviderUrl)
+      }
     }
     UNION
     {
@@ -165,8 +173,8 @@ export const casualtyPropertiesInstancePage = `
       ?id casualties:municipality_of_death ?municipalityOfDeath__id .
       ?municipalityOfDeath__id skos:prefLabel ?municipalityOfDeath__prefLabel .
       OPTIONAL { 
-        ?municipalityOfDeath__id casualties:preferred_municipality ?pref_ .
-        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
+        ?municipalityOfDeath__id casualties:preferred_municipality ?municipalityOfDeath__pref_ .
+        BIND(CONCAT("https://www.sotasampo.fi/fi/places/page?uri=", STR(?municipalityOfDeath__pref_), "&oldMap=true") AS ?municipalityOfDeath__dataProviderUrl)
       }
     }
     UNION
