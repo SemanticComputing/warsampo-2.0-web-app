@@ -17,6 +17,7 @@ export const casualtyProperties = `
       ?id casualties:rank ?rank__id .
       ?rank__id skos:prefLabel ?rank__prefLabel .
       FILTER(LANG(?rank__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/ranks/page/", REPLACE(STR(?rank__id), "^.*\\\\/(.+)", "$1")) AS ?rank__dataProviderUrl)
     }
     UNION
     {
@@ -24,6 +25,7 @@ export const casualtyProperties = `
       ?id bioc:has_occupation ?occupation__id .
       ?occupation__id skos:prefLabel ?occupation__prefLabel .
       FILTER(LANG(?occupation__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?occupation__id)) AS ?occupation__dataProviderUrl)
     }
     UNION
     {
@@ -38,6 +40,7 @@ export const casualtyProperties = `
       ?id warsa:marital_status ?maritalStatus__id .
       ?maritalStatus__id skos:prefLabel ?maritalStatus__prefLabel .
       FILTER(LANG(?maritalStatus__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?maritalStatus__id)) AS ?maritalStatus__dataProviderUrl)
     }
     UNION
     {
@@ -45,6 +48,7 @@ export const casualtyProperties = `
       ?id casualties:perishing_category ?perishingCategory__id .
       ?perishingCategory__id skos:prefLabel ?perishingCategory__prefLabel .
       FILTER(LANG(?perishingCategory__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?perishingCategory__id)) AS ?perishingCategory__dataProviderUrl)
     }
     UNION
     {
@@ -79,6 +83,7 @@ export const casualtyProperties = `
       <SUBQUERY_FILTER>
       ?id casualties:unit ?unit__id .
       ?unit__id skos:prefLabel ?unit__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/units/", REPLACE(STR(?unit__id), "^.*\\\\/(.+)", "$1")) AS ?unit__dataProviderUrl)
     }
 `
 
@@ -101,6 +106,7 @@ export const casualtyPropertiesInstancePage = `
       ?id casualties:rank ?rank__id .
       ?rank__id skos:prefLabel ?rank__prefLabel .
       FILTER(LANG(?rank__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/ranks/page/", REPLACE(STR(?rank__id), "^.*\\\\/(.+)", "$1")) AS ?rank__dataProviderUrl)
     }
     UNION
     {
@@ -108,6 +114,7 @@ export const casualtyPropertiesInstancePage = `
       ?id bioc:has_occupation ?occupation__id .
       ?occupation__id skos:prefLabel ?occupation__prefLabel .
       FILTER(LANG(?occupation__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?occupation__id)) AS ?occupation__dataProviderUrl)
     }
     UNION
     {
@@ -122,6 +129,7 @@ export const casualtyPropertiesInstancePage = `
       ?id warsa:marital_status ?maritalStatus__id .
       ?maritalStatus__id skos:prefLabel ?maritalStatus__prefLabel .
       FILTER(LANG(?maritalStatus__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?maritalStatus__id)) AS ?maritalStatus__dataProviderUrl)
     }
     UNION
     {
@@ -129,6 +137,7 @@ export const casualtyPropertiesInstancePage = `
       ?id casualties:perishing_category ?perishingCategory__id .
       ?perishingCategory__id skos:prefLabel ?perishingCategory__prefLabel .
       FILTER(LANG(?perishingCategory__prefLabel) = '<LANG>')
+      BIND(CONCAT("https://www.sotasampo.fi/fi/page/?uri=", STR(?perishingCategory__id)) AS ?perishingCategory__dataProviderUrl)
     }
     UNION
     {
@@ -170,6 +179,7 @@ export const casualtyPropertiesInstancePage = `
       BIND(<ID> AS ?id)
       ?id casualties:unit ?unit__id .
       ?unit__id skos:prefLabel ?unit__prefLabel .
+      BIND(CONCAT("https://www.sotasampo.fi/fi/units/", REPLACE(STR(?unit__id), "^.*\\\\/(.+)", "$1")) AS ?unit__dataProviderUrl)
     }
     UNION
     {
